@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fahed Taher</title>
+<meta name="claude:search" content="A personal portfolio website for a computer science graduate, with education, work experience and detailed project write-ups. Visitors read about graph machine learning research, full-stack web apps, a game and cloud labs, with result charts, the hardest problem in each project, a downloadable resume and links to code. It looks like a steel-grey poster with a red-and-black network diagram of projects and tools. Also known as a developer portfolio, personal site or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#1f2428);--ink:light-dark(#0c0d0e,#eef1f3);
+--mute:light-dark(#4b545b,#a3acb3);--line:light-dark(#bcc4cb,#343a40);--edge:light-dark(#8e979e,#4f575d);
+--red:light-dark(#d01c12,#ff5145);--deep:#0c0d0e;--chip:light-dark(#e9edf0,#2a3035)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.01em;margin-bottom:12px}
+h3{font-size:clamp(22px,2.6vw,30px);line-height:1.15}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,circle:focus-visible,g:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:60ch}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;padding-inline:max(5vw,16px)}
+nav .wrap{max-width:none}
+nav b{font-family:"Inter Tight",sans-serif;font-size:19px;white-space:nowrap}
+nav .scroll{display:flex;gap:4px;margin-left:auto}
+nav .scroll a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;color:var(--mute)}
+nav .scroll a:hover{color:var(--ink);background:var(--chip)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1 span{display:block;color:var(--mute);font-size:.42em;letter-spacing:0;margin-top:14px;font-weight:600}
+.hero .lede{margin:22px 0 26px;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.where{margin-top:18px;color:var(--mute);font-size:15px}
+figure{margin:0}
+#graph{width:100%;height:auto;display:block}
+#graph text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+#graph .p text{font:700 15px "Inter Tight",sans-serif}
+#graph .p{cursor:pointer}
+#graph line{stroke:var(--edge);stroke-width:1.5;transition:stroke .15s}
+#graph line.on{stroke:var(--red);stroke-width:3}
+#graph .p circle{fill:var(--red)}
+#graph .p circle.halo{fill:var(--red);opacity:.16}
+#graph .s circle{fill:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+
+/* figures */
+.figs{background:var(--deep);color:#eef1f3}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.figs b{display:block;font:700 clamp(32px,4vw,50px)/1 "Inter Tight",sans-serif;color:#fff}
+.figs b i{font-style:normal;color:#ff5145}
+.figs span{display:block;margin-top:8px;color:#b8c0c6;font-size:15px}
+
+/* sections */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:28px}
+.head p{color:var(--mute);margin:0}
+article{background:var(--panel);border-radius:16px;padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-bottom:20px}
+.meta{font-size:15px;color:var(--mute)}
+.meta dl{margin:0;display:grid;gap:12px}
+.meta dt{font-weight:600;color:var(--ink);font-size:14px}
+.meta dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--chip);border-radius:6px;padding:3px 8px;font-size:13px;color:var(--ink)}
+.links{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.links a{font-weight:600;color:var(--ink)}
+.body h3{margin-bottom:12px}
+.body h4{font:600 16px Inter,sans-serif;margin:22px 0 8px}
+.body ul{margin:0 0 12px;padding-left:1.2em;max-width:72ch}
+.body li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:12px;margin-top:16px}
+.hard{background:var(--chip);border-left:4px solid var(--red);border-radius:8px;padding:14px 18px;margin-top:20px;max-width:72ch}
+.hard b{display:block;font-family:"Inter Tight",sans-serif;font-size:17px;margin-bottom:4px}
+.hard p{margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-bottom:8px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:10px;margin:18px 0 6px;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;border-top:4px solid var(--ink);padding-top:10px;font-size:14px;color:var(--mute)}
+.steps li:last-child{border-color:var(--red)}
+.steps b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+
+/* bars */
+.bars{display:grid;gap:10px;margin:10px 0 4px}
+.bar{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr) 4.2rem;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:14px;background:var(--chip);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:var(--w);background:var(--edge);border-radius:4px}
+.bar.win .t i{background:var(--red)}
+.bar.win{font-weight:600}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.grp{font-size:13px;font-weight:600;color:var(--mute);margin-top:10px}
+.big{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.big div{font-size:14px;color:var(--mute);max-width:16rem}
+.big b{display:block;font:700 30px/1.1 "Inter Tight",sans-serif;color:var(--ink)}
+.big b i{font-style:normal;color:var(--red)}
+
+/* more projects */
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.more section{background:var(--panel);border-radius:16px;padding:clamp(20px,2.4vw,30px)}
+.more h3{font-size:22px;margin:4px 0 10px}
+.more .meta{margin-bottom:10px}
+.more .chips{margin:12px 0}
+.more .links{flex-direction:row;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+
+/* experience */
+.exp{background:var(--panel)}
+.job{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:8px clamp(20px,3vw,48px);padding:24px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0}
+.job .when{color:var(--mute);font-size:15px}
+.job .when b{display:block;color:var(--ink);font-size:16px}
+.job h3{font-size:22px;margin-bottom:6px}
+.job ul{margin:6px 0 0;padding-left:1.2em;max-width:72ch}
+.job li{margin-bottom:6px}
+.now{color:var(--red);font-weight:600}
+.earlier{color:var(--mute);font-size:15px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* education + skills */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.school{font-size:20px;font-weight:600;margin:6px 0 2px}
+.gpa{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
+.gpa b{display:block;font:700 40px/1 "Inter Tight",sans-serif}
+.gpa b i{font-style:normal;color:var(--red)}
+.gpa span{font-size:14px;color:var(--mute)}
+.skills{display:grid;gap:18px}
+.skills h4{margin:0 0 8px;font:600 15px Inter,sans-serif}
+
+/* contact */
+.contact{background:var(--red);color:#fff}
+.contact h2{color:#fff}
+.contact p{color:#fff;opacity:.92}
+.contact .btns{margin-top:22px}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.solid{background:#fff;color:#a3150d;border-color:#fff}
+footer{font-size:14px;color:var(--mute);text-align:center;padding:20px 16px}
+
+@media(max-width:900px){
+.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}
+.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+article,.job{grid-template-columns:minmax(0,1fr)}
+.more{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+#graph text{font-size:18px}#graph .p text{font-size:20px}
+nav b{display:none}nav .scroll{margin-left:0}
+.bar{grid-template-columns:minmax(0,1fr) 3.6rem;gap:4px 10px}
+.bar>span{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#graph line{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <b>Fahed Taher</b>
+    <div class="scroll">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="Fahed_Taher_Resume.pdf">Resume</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Fahed Taher<span>Computer Science graduate, Cal State LA</span></h1>
+      <p class="lede">I build full-stack products and machine learning pipelines on graphs: an LLM reranker for a biomedical knowledge graph, neural networks on brain scans, a Chrome extension that finds job referrals, and a live online store.</p>
+      <div class="btns">
+        <a class="btn solid" href="#projects">See my projects</a>
+        <a class="btn" href="Fahed_Taher_Resume.pdf">Resume (PDF)</a>
+        <a class="btn" href="https://github.com/FahedTaher">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/fahed-taher-67548b27b/">LinkedIn</a>
+      </div>
+      <p class="where">Southern California · Open to software engineering, AI/ML and full-stack roles</p>
+    </div>
+    <figure>
+      <svg id="graph" viewBox="0 0 640 560" role="img" aria-label="Network diagram linking six projects to the tools each one uses"></svg>
+      <figcaption>My projects (red) and the tools they share. Select a project to jump to it.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band figs" aria-label="Highlights">
+  <div class="wrap">
+    <div><b>3.89</b><span>GPA, magna cum laude, B.S. Computer Science 2026</span></div>
+    <div><b><i>+</i>225.6%</b><span>MRR lift from my subteam's LLM reranker on shortlisted queries</span></div>
+    <div><b>0 <i>→</i> 50%</b><span>Adult-class recall recovered by our GNN ensemble</span></div>
+    <div><b>67</b><span>Automated tests running in CI on ConnectLocal</span></div>
+  </div>
+</section>
+
+<main>
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <h2>Projects</h2>
+      <p>Research, products and coursework, newest research first.</p>
+    </div>
+
+    <article id="biokg">
+      <aside class="meta">
+        <dl>
+          <div><dt>When</dt><dd>Jan – May 2026</dd></div>
+          <div><dt>My role</dt><dd>LLM integration subteam lead, team of 11</dd></div>
+          <div><dt>Context</dt><dd>Senior design research at Cal State LA, advised by the National AI Campus (Cedars-Sinai). Presented to CS faculty and the graduating class.</dd></div>
+          <div><dt>Stack</dt><dd><ul class="chips"><li>Python</li><li>PyTorch</li><li>Gemini 2.5 / 3 Flash</li><li>Pydantic</li><li>OGB</li></ul></dd></div>
+        </dl>
+      </aside>
+      <div class="body">
+        <span class="tag">Research · LLMs · knowledge graphs</span>
+        <h3>Evidence-grounded LLM reranking for biomedical link prediction</h3>
+        <p>OGBL-BioKG is a graph of about 94,000 proteins, diseases, drugs, side effects and functions, joined by 51 kinds of relation and 5 million known links. The task is the drug-repurposing kind of question: given a drug and a relation, which entity completes the link? We paired an embedding model with an LLM that has to show its work.</p>
+        <ol class="steps">
+          <li><b>Shortlist</b>ComplEx embeddings rank the top 500 candidates per query (81.7% recall@500)</li>
+          <li><b>Gather evidence</b>Breadth-first search finds 1–3 hop paths to each candidate, labelled P1, P2…</li>
+          <li><b>Rerank</b>Gemini reorders the 500 at temperature 0, returning schema-checked JSON</li>
+          <li><b>Audit</b>Every path ID the model cites is checked against the evidence it was given</li>
+        </ol>
+        <h4>What I did</h4>
+        <ul>
+          <li>Led the LLM integration subteam: chose Gemini and the API integration approach, scoped each pipeline stage, and kept our deliverables on schedule.</li>
+          <li>Designed and ran the prompt-format ablation: four ways of writing entity and relation IDs in the prompt, scored on ranking quality and citation validity.</li>
+          <li>Used the team's automated citation audit to pick the winning format, then reported results bi-weekly to our advisor.</li>
+        </ul>
+        <h4>Prompt format ablation (MRR, with share of valid citations)</h4>
+        <div class="bars">
+          <div class="bar win"><span>E_10109, Rel_11 (chosen)</span><div class="t"><i style="--w:89.9%"></i></div><em>0.3595</em></div>
+          <div class="bar"><span>protein_10109 (typed)</span><div class="t"><i style="--w:85.5%"></i></div><em>0.3418</em></div>
+          <div class="bar"><span>10109 (raw IDs)</span><div class="t"><i style="--w:83.7%"></i></div><em>0.3348</em></div>
+          <div class="bar"><span>Verbose descriptions</span><div class="t"><i style="--w:77.6%"></i></div><em>0.3102</em></div>
+        </div>
+        <p class="note">Valid citations: 97.3%, 95.1%, 92.4% and 89.8%. Prefixed IDs won because raw numbers collide across entity types and long descriptions bury the IDs the model needs to cite.</p>
+        <div class="big">
+          <div><b>0.110 <i>→</i> 0.360</b>MRR on shortlisted queries, before and after reranking</div>
+          <div><b>0 <i>→</i> 0.40</b>Hits@3 on the same queries</div>
+          <div><b>&gt;97%</b>of citations valid, measured by the audit, not self-reported</div>
+        </div>
+        <p class="note">With shuffled or no evidence, the reranker improved zero of 52 queries, so the gains come from the graph paths rather than prompt patterns.</p>
+        <div class="hard"><b>Hardest problem</b><p>The reranker can only reorder what Stage 1 hands it, and for about 58% of queries the true answer is outside the top 500. It can also do harm: when several candidates share a similar number of two-hop paths, the evidence is ambiguous, and one correct answer fell from rank 11 to 25. We reported both limits rather than only the wins. Next I would raise Stage 1 recall and make the reranker hold back on ambiguous evidence.</p></div>
+      </div>
+    </article>
+
+    <article id="braingnn">
+      <aside class="meta">
+        <dl>
+          <div><dt>When</dt><dd>Fall 2025 – Spring 2026</dd></div>
+          <div><dt>Team</dt><dd>With Gauri Chahal</dd></div>
+          <div><dt>Context</dt><dd>Cal State LA research, advised by the National AI Campus (Cedars-Sinai). Presented at the Cal State LA research symposium.</dd></div>
+          <div><dt>Stack</dt><dd><ul class="chips"><li>PyTorch Geometric</li><li>scikit-learn</li><li>Nilearn</li><li>Matplotlib</li><li>Jupyter</li></ul></dd></div>
+        </dl>
+        <div class="links"><a href="https://github.com/FahedTaher/BrainGNN-fMRI-Connectivity">Code and report on GitHub</a></div>
+      </aside>
+      <div class="body">
+        <span class="tag">Research · graph neural networks · neuroscience</span>
+        <h3>Brain-connectivity GNNs for developmental age classification</h3>
+        <p>Each of 155 resting-state fMRI scans becomes a graph: 39 brain regions from the MSDL atlas are the nodes, and the correlation between their signals over time is the edge weight. The model classifies each brain as early childhood (under 6), late childhood (6–12) or adult (13+). Adults were only 21% of the data, and three of five single models never predicted them at all.</p>
+        <h4>What we did</h4>
+        <ul>
+          <li>Trained and compared GCN, GraphSAGE, two- and three-layer GATv2, and APPNP, with focal loss, label smoothing and early stopping on validation F1.</li>
+          <li>Added a Transformer encoder with a CLS token on top of GATv2 so distant brain regions can attend to each other, with ablations for each part.</li>
+          <li>Built two ensembles: hybrid stacking, where a meta-learner combines every model's class probabilities, and an ensemble of the best meta-learners.</li>
+          <li>Ran a second track on OGBN-Arxiv (169,000 papers, 40 fields): GATv2 reached about 70% accuracy against about 50% for logistic regression.</li>
+        </ul>
+        <h4>Best single model vs. ensembles</h4>
+        <div class="bars">
+          <div class="grp">Accuracy</div>
+          <div class="bar"><span>GraphSAGE (best single)</span><div class="t"><i style="--w:54.84%"></i></div><em>54.8%</em></div>
+          <div class="bar win"><span>Ensemble of meta-learners</span><div class="t"><i style="--w:67.74%"></i></div><em>67.7%</em></div>
+          <div class="bar"><span>Hybrid stacking</span><div class="t"><i style="--w:64.52%"></i></div><em>64.5%</em></div>
+          <div class="grp">Macro F1</div>
+          <div class="bar"><span>GraphSAGE (best single)</span><div class="t"><i style="--w:39.17%"></i></div><em>39.2%</em></div>
+          <div class="bar"><span>Ensemble of meta-learners</span><div class="t"><i style="--w:61.75%"></i></div><em>61.8%</em></div>
+          <div class="bar win"><span>Hybrid stacking</span><div class="t"><i style="--w:62.63%"></i></div><em>62.6%</em></div>
+          <div class="grp">Adult recall</div>
+          <div class="bar"><span>GraphSAGE (best single)</span><div class="t"><i style="--w:0%"></i></div><em>0%</em></div>
+          <div class="bar"><span>Ensemble of meta-learners</span><div class="t"><i style="--w:33%"></i></div><em>33%</em></div>
+          <div class="bar win"><span>Hybrid stacking</span><div class="t"><i style="--w:50%"></i></div><em>50%</em></div>
+        </div>
+        <p class="note">Hybrid stacking also had the best macro ROC AUC (0.786, up from 0.716). With 155 subjects this is a proof of concept, not a clinical tool.</p>
+        <div class="hard"><b>Hardest problem</b><p>Every single model learned to ignore adults, the smallest class. Making the networks deeper didn't help: extra layers blur the connectivity differences between age groups (over-smoothing), and the three-layer GATv2 still missed every adult in some runs. What worked was letting a meta-learner weigh each architecture where it was most reliable, which took adult recall from 0% to 50%.</p></div>
+      </div>
+    </article>
+
+    <article id="connectlocal">
+      <aside class="meta">
+        <dl>
+          <div><dt>When</dt><dd>May 2026 – present</dd></div>
+          <div><dt>Team</dt><dd>Solo</dd></div>
+          <div><dt>Status</dt><dd>Working toward an unlisted Chrome Web Store beta</dd></div>
+          <div><dt>Stack</dt><dd><ul class="chips"><li>React 19</li><li>TypeScript</li><li>Node.js / Express</li><li>Prisma</li><li>PostgreSQL</li><li>Clerk</li><li>Manifest V3</li><li>Vitest</li><li>Playwright</li></ul></dd></div>
+        </dl>
+        <div class="links"><a href="https://github.com/FahedTaher/ConnectLocal_Project_Showcase">Project write-up on GitHub</a></div>
+      </aside>
+      <div class="body">
+        <span class="tag">Full stack · browser extension</span>
+        <h3>ConnectLocal: find a referral while you apply</h3>
+        <p>A Chrome extension and web app. While you're on a company's application page (Greenhouse, Lever, Workday, Ashby, Indeed, Handshake and others), the extension spots the company and checks for someone who works there and is willing to refer you. It began as a two-sided marketplace and pivoted, because a referral matters at the moment you apply, not when you remember to check a website.</p>
+        <ol class="steps">
+          <li><b>Detect</b>ATS URL patterns, then JSON-LD job data, then page selectors</li>
+          <li><b>Look up</b>Company names normalised so "Stripe, Inc." finds "Stripe"</li>
+          <li><b>Notify</b>Toolbar badge and one notification per company</li>
+          <li><b>Open profile</b>Only with a signed, 24-hour pass for that viewer</li>
+          <li><b>Request and chat</b>Contact details stay hidden until the referrer accepts</li>
+        </ol>
+        <h4>What I built</h4>
+        <ul>
+          <li>An Express REST API in five route modules on a Prisma/PostgreSQL data model, consumed by a React/TypeScript web app and the extension.</li>
+          <li>Per-viewer profile passes signed with HMAC-SHA256, so referrer profiles can't be browsed, scraped or shared. There is no public list of referrers.</li>
+          <li>Tiered rate limiting, including a per-user tier for chat polling so people on one office network don't lock each other out.</li>
+          <li>A local community chat room with a job listings tab, paged history and admin moderation.</li>
+        </ul>
+        <div class="big">
+          <div><b>53 + 14</b>server and extension tests, run against a real Postgres in GitHub Actions</div>
+          <div><b>37</b>findings fixed across four automated code reviews of feature PRs</div>
+        </div>
+        <p class="note">I directed two AI-assisted security review passes before adding features: security headers, rate limits, link validation against stored XSS, gated contact details and full account deletion. Every behaviour fix ships with a test that fails on the old code.</p>
+        <div class="hard"><b>Hardest problem</b><p>A referral request must be answered exactly once, but a referrer could click Accept while a Decline was still in flight. I made accept, decline and cancel each a single conditional database write that only succeeds while the request is still pending. When it matches nothing, the API says why: withdrawn (404), not yours (403) or already answered (409). A test fires both at the same moment and checks that only one wins.</p></div>
+      </div>
+    </article>
+
+    <article id="firstclassumf">
+      <aside class="meta">
+        <dl>
+          <div><dt>When</dt><dd>Jul 2026 – present</dd></div>
+          <div><dt>Role</dt><dd>Sole developer, built for a furniture retailer</dd></div>
+          <div><dt>Stack</dt><dd><ul class="chips"><li>HTML / CSS / JavaScript</li><li>Node.js</li><li>SQLite</li><li>Playwright</li><li>GitHub Actions</li><li>Render</li><li>Cloudflare</li></ul></dd></div>
+        </dl>
+        <div class="links"><a href="https://firstclassumf.com">firstclassumf.com</a></div>
+      </aside>
+      <div class="body">
+        <span class="tag">Full stack · e-commerce · live site</span>
+        <h3>FirstClassUMF: an online furniture store</h3>
+        <p>A complete store for an ultra-modern furniture retailer, live on its own domain while furniture makers review how their pieces look. Shoppers browse 730 pieces from sixteen makers and filter by room, category, maker or set.</p>
+        <ul>
+          <li>A static front end on a dependency-free Node.js server with a SQLite database: schema, seeded catalog and REST API.</li>
+          <li>Cart and guest checkout that checks stock at the moment of purchase, so if someone else bought the last one first, the order stops and the shopper is told.</li>
+          <li>API tests, linting, a checker that every link and image works, and Playwright browser tests, all run on every pull request.</li>
+          <li>Hosted on Render with redeploys on every merge to main, with the domain, DNS and caching on Cloudflare.</li>
+        </ul>
+        <div class="big">
+          <div><b>730</b>catalog pieces with product pages</div>
+          <div><b>129</b>commits through reviewed pull requests</div>
+        </div>
+        <div class="hard"><b>Hardest problem</b><p>After one release, the new home page showed up without its cover photos, because Cloudflare was still serving the old scripts hours later. I fixed it at the source: the server now marks pages, scripts and styles to be revalidated on each visit, and lets photos be cached for five minutes.</p></div>
+      </div>
+    </article>
+
+    <article id="quran">
+      <aside class="meta">
+        <dl>
+          <div><dt>When</dt><dd>Aug 2026 – present</dd></div>
+          <div><dt>Team</dt><dd>Solo</dd></div>
+          <div><dt>Stack</dt><dd><ul class="chips"><li>Python</li><li>FastAPI</li><li>PyTorch</li><li>Whisper</li><li>Docker</li><li>pytest</li></ul></dd></div>
+        </dl>
+      </aside>
+      <div class="body">
+        <span class="tag">AI · speech recognition · API</span>
+        <h3>Quran Shazam: identify a recited verse from audio</h3>
+        <p>Shazam matches fingerprints of known recordings. This works with any reciter, including live or imperfect recitation: it transcribes the audio with a Quran-tuned Whisper model, then fuzzy-matches the text against the canonical Quran to return the surah, ayah numbers, Arabic text, English translation and a confidence score, even when the clip starts or ends mid-verse.</p>
+        <ul>
+          <li>A timeline endpoint takes audio of any length, splits it at the reciter's pauses and follows the recitation verse by verse, handling repeats, jumps and identical verses (settled by what is recited next).</li>
+          <li>Built two test sets of 92 clips each to measure accuracy and track down failures; the service names the right verse for 87% of test clips, searching all 6,236 verses.</li>
+          <li>Benchmarked the small Quran-tuned Whisper checkpoint against a larger fine-tuned one and kept the smaller.</li>
+          <li>A CPU-only Docker image with the model built in, so it needs no network at runtime. Accepts WAV, FLAC, OGG, MP3 and phone voice memos.</li>
+        </ul>
+        <div class="hard"><b>Hardest problem</b><p>Some verses repeat word for word across the Quran, and the speech model mishears words, so one clip can match several places equally well. Fuzzy matching handles the misheard words; for identical verses, the timeline holds the decision until it hears what is recited next.</p></div>
+        <p class="note">Next: live, streaming follow-along as someone recites. The service ships as a Docker image with 54 automated tests.</p>
+      </div>
+    </article>
+
+    <div class="more">
+      <section>
+        <span class="tag">AI tooling</span>
+        <h3>Claude Code agent pipeline</h3>
+        <div class="meta">Aug 2026 · Solo</div>
+        <p>Eight custom subagents and three slash commands that review a codebase, plan fixes and apply them only after I approve. Five agents can only read; one can edit, and it stops twice for approval: on the plan, then on the diff. Nothing commits or pushes, and a check that couldn't run is reported as a failure, never a pass.</p>
+        <ul class="chips"><li>Claude Code</li><li>Subagents</li><li>Markdown</li></ul>
+        <div class="links"><a href="https://github.com/FahedTaher/claude-code-agent-pipeline">GitHub</a></div>
+      </section>
+      <section id="catacomb">
+        <span class="tag">Game development</span>
+        <h3>Catacomb Crew</h3>
+        <div class="meta">Aug – Dec 2025 · Team of 3 · Intro to 3D Game Programming</div>
+        <p>A two-player co-op survival-horror dungeon crawler in Unity, played on one keyboard. I wrote player movement, the camera, puzzle mechanics and enemy AI that hears footsteps and item sounds, ran regression testing across co-op scenarios, and kept the build stable through Git merges.</p>
+        <ul class="chips"><li>Unity</li><li>C#</li><li>Git</li></ul>
+        <div class="links"><a href="https://github.com/FahedTaher/Catacomb-Crew">GitHub</a><a href="https://youtu.be/ehBAsrN3eF0">Trailer</a><a href="https://youtu.be/dhyPlyNmAVQ">Gameplay</a></div>
+      </section>
+      <section>
+        <span class="tag">Data science</span>
+        <h3>Loan eligibility prediction</h3>
+        <div class="meta">Fall 2025 · Team of 5 · Intro to Data Science</div>
+        <p>A supervised model predicting loan eligibility from demographic and financial factors on a Kaggle dataset. As data validation and report lead, I checked the cleaned data at each stage and wrote up the final report.</p>
+        <ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Jupyter</li></ul>
+        <div class="links"><a href="https://github.com/FahedTaher/Loan-Eligibility-Prediction">GitHub</a></div>
+      </section>
+      <section>
+        <span class="tag">Cloud and DevOps</span>
+        <h3>AWS and Docker labs</h3>
+        <div class="meta">2026 · Guided labs</div>
+        <p>Hosted a static site on S3 with bucket policies; wrote IAM policies that separate development and production EC2 instances by tag, then tested them as a restricted user; containerised a Flask and Redis app with Docker Compose, named volumes and Nginx load balancing across replicas.</p>
+        <ul class="chips"><li>AWS S3</li><li>EC2</li><li>IAM</li><li>Docker</li><li>Nginx</li></ul>
+        <div class="links"><a href="https://github.com/FahedTaher/AWS-website-hosting-project">S3 hosting</a><a href="https://github.com/FahedTaher/AWS-IAM-Cloud-Security-project">IAM</a><a href="https://github.com/FahedTaher/Docker-Introduction-Containerize-a-Python-Web-App-">Docker</a></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="band exp" id="experience">
+  <div class="wrap">
+    <div class="head"><h2>Experience</h2></div>
+    <div class="job">
+      <div class="when"><b>Handshake AI</b>Dec 2025 – <span class="now">present</span><br>Remote</div>
+      <div>
+        <h3>Specialty Model Trainer</h3>
+        <ul>
+          <li>Evaluate AI model outputs across audio, visual and text against a quality rubric, and write reports that feed into model training.</li>
+          <li>Rate response pairs on correctness, completeness and helpfulness at high volume, tying each judgement to specific details in the output.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when"><b>United Pacific – Rocket</b>Jan – Dec 2025<br>Laguna Hills, CA</div>
+      <div>
+        <h3>Sales Associate</h3>
+        <ul>
+          <li>Managed and reconciled $1,000–$3,000 in daily cash, following store financial policies.</li>
+          <li>Trained a new team member on the POS system, store workflows and procedures.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when"><b>Global Gate Tax</b>May – Nov 2022<br>Laguna Hills, CA</div>
+      <div>
+        <h3>Documentation Clerk</h3>
+        <ul>
+          <li>Entered high volumes of financial documents and tax returns into the office database with consistent accuracy.</li>
+          <li>Classified and handled sensitive financial records to internal documentation standards.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="earlier">Earlier: store associate at Target (2021); sales, carhop and kitchen roles at Sonic Drive-In (2020–2021).</p>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <div class="wrap two">
+    <div>
+      <h2>Education</h2>
+      <p class="school">California State University, Los Angeles</p>
+      <p>Bachelor of Science in Computer Science · Aug 2023 – May 2026</p>
+      <div class="gpa">
+        <div><b>3.89</b><span>GPA, magna cum laude</span></div>
+        <div><b>2</b><span>research presentations</span></div>
+      </div>
+      <p>Senior design was two research projects advised by the National AI Campus (Cedars-Sinai), with bi-weekly reports to our advisor. I presented the GNN work at the university research symposium and the LLM reranking work to CS faculty and the graduating class.</p>
+    </div>
+    <div>
+      <h4 style="font:600 16px Inter,sans-serif;margin:8px 0 10px">Selected coursework</h4>
+      <ul class="chips">
+        <li>Software Engineering</li><li>Analysis of Algorithms</li><li>Artificial Intelligence</li><li>Introduction to Data Science</li><li>Operating Systems</li><li>Cryptography and Information Security</li><li>Networking and Cybersecurity</li><li>Relational Databases</li><li>Web and Internet Programming</li><li>Computer Organization</li><li>3D Game Programming</li><li>Software Design Lab I and II</li>
+      </ul>
+      <h4 style="font:600 16px Inter,sans-serif;margin:24px 0 10px">Languages</h4>
+      <p>English and Arabic, both fluent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band exp" id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2><p>Each one used in a project above.</p></div>
+    <div class="two">
+      <div class="skills">
+        <div><h4>Languages</h4><ul class="chips"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C#</li><li>C / C++</li><li>Java</li><li>SQL</li><li>HTML / CSS</li></ul></div>
+        <div><h4>Machine learning and data</h4><ul class="chips"><li>PyTorch</li><li>PyTorch Geometric</li><li>scikit-learn</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>Gemini API</li><li>Whisper</li><li>Jupyter</li></ul></div>
+        <div><h4>Web and backend</h4><ul class="chips"><li>React</li><li>Node.js / Express</li><li>FastAPI</li><li>Prisma</li><li>REST APIs</li><li>Chrome extensions</li><li>Clerk auth</li></ul></div>
+      </div>
+      <div class="skills">
+        <div><h4>Databases</h4><ul class="chips"><li>PostgreSQL</li><li>SQLite</li><li>MySQL</li><li>Redis</li></ul></div>
+        <div><h4>Testing and DevOps</h4><ul class="chips"><li>Vitest</li><li>Supertest</li><li>Playwright</li><li>pytest</li><li>GitHub Actions</li><li>Docker</li><li>AWS (S3, EC2, IAM)</li><li>Render</li><li>Cloudflare</li><li>Git</li><li>Linux</li></ul></div>
+        <div><h4>Other tools</h4><ul class="chips"><li>Unity</li><li>Claude Code</li><li>VS Code</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="lede" style="color:#fff">I'm looking for software engineering, AI/ML and full-stack roles. Email is the fastest way to reach me: fahedtaher.cs@gmail.com</p>
+    <div class="btns">
+      <a class="btn solid" href="mailto:fahedtaher.cs@gmail.com">Email me</a>
+      <a class="btn" href="Fahed_Taher_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/fahed-taher-67548b27b/">LinkedIn</a>
+      <a class="btn" href="https://github.com/FahedTaher">GitHub</a>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Fahed Taher</footer>
+
+<script>
+{
+const P=[
+  {id:'biokg',l:'BioKG reranker',x:190,y:150},
+  {id:'braingnn',l:'BrainGNN',x:110,y:360},
+  {id:'connectlocal',l:'ConnectLocal',x:455,y:120},
+  {id:'firstclassumf',l:'FirstClassUMF',x:500,y:330},
+  {id:'quran',l:'Quran Shazam',x:300,y:440},
+  {id:'catacomb',l:'Catacomb Crew',x:545,y:470}
+];
+const S=[
+  {l:'Gemini',x:300,y:40,to:['biokg']},
+  {l:'PyTorch',x:50,y:230,to:['biokg','braingnn']},
+  {l:'Python',x:245,y:285,to:['biokg','braingnn','quran']},
+  {l:'PyG',x:40,y:470,to:['braingnn']},
+  {l:'TypeScript',x:585,y:40,to:['connectlocal']},
+  {l:'React',x:345,y:200,to:['connectlocal']},
+  {l:'PostgreSQL',x:585,y:205,to:['connectlocal']},
+  {l:'Node.js',x:420,y:245,to:['connectlocal','firstclassumf']},
+  {l:'Playwright',x:385,y:350,to:['connectlocal','firstclassumf']},
+  {l:'SQLite',x:610,y:310,to:['firstclassumf']},
+  {l:'FastAPI',x:175,y:500,to:['quran']},
+  {l:'Whisper',x:300,y:530,to:['quran'],b:1},
+  {l:'Docker',x:415,y:470,to:['quran']},
+  {l:'Unity · C#',x:590,y:525,to:['catacomb'],b:1}
+];
+const svg=document.getElementById('graph');
+const at=Object.fromEntries(P.map(p=>[p.id,p]));
+const edges=S.flatMap(s=>s.to.map(t=>({s,p:at[t]})));
+svg.innerHTML=
+  edges.map(e=>`<line data-p="${e.p.id}" x1="${e.s.x}" y1="${e.s.y}" x2="${e.p.x}" y2="${e.p.y}"/>`).join('')+
+  S.map(s=>`<g class="s"><circle cx="${s.x}" cy="${s.y}" r="6"/><text x="${s.x}" y="${s.b?s.y+24:s.y-12}" text-anchor="middle">${s.l}</text></g>`).join('')+
+  P.map(p=>`<g class="p" data-p="${p.id}" tabindex="0" role="link" aria-label="Go to ${p.l}"><circle class="halo" cx="${p.x}" cy="${p.y}" r="24"/><circle cx="${p.x}" cy="${p.y}" r="13"/><text x="${p.x}" y="${p.y+38}" text-anchor="middle">${p.l}</text></g>`).join('');
+const lines=[...svg.querySelectorAll('line')];
+const lit=id=>lines.forEach(l=>l.classList.toggle('on',l.dataset.p===id));
+for(const g of svg.querySelectorAll('.p')){
+  const id=g.dataset.p,go=()=>document.getElementById(id)?.scrollIntoView({block:'start'});
+  g.addEventListener('pointerenter',()=>lit(id));
+  g.addEventListener('pointerleave',()=>lit(null));
+  g.addEventListener('focus',()=>lit(id));
+  g.addEventListener('blur',()=>lit(null));
+  g.addEventListener('click',go);
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+}
+}
+</script>
+</body>
+</html>
