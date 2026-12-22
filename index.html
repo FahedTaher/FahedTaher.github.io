@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fahed Taher</title>
-<meta name="claude:search" content="A personal portfolio website for a computer science graduate, with education, work experience and detailed project write-ups. Visitors read about graph machine learning research, full-stack web apps, a game and cloud labs, with result charts, the hardest problem in each project, a downloadable resume and links to code. It looks like a steel-grey poster with a red-and-black network diagram of projects and tools. Also known as a developer portfolio, personal site or online resume.">
+<meta name="claude:search" content="A personal portfolio website for a computer science graduate, with education, work experience and detailed project write-ups. Visitors read about graph machine learning research, full-stack web apps, a game and cloud labs, with result charts, honest limits, the hardest problem in each project, a downloadable resume and links to code. It looks like a steel-grey poster with a red-and-black network diagram of projects and tools. Also known as a developer portfolio, personal site or online resume.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--bg:#d5dbe0;--panel:#fff;--ink:#0c0d0e;--mute:#4b545b;--line:#bcc4cb;--edge:#8e979e;--red:#d01c12;--fill:#d01c12;--deep:#0c0d0e;--chip:#e9edf0}
+@supports (color:light-dark(#000,#fff)){:root{
 --bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#1f2428);--ink:light-dark(#0c0d0e,#eef1f3);
 --mute:light-dark(#4b545b,#a3acb3);--line:light-dark(#bcc4cb,#343a40);--edge:light-dark(#8e979e,#4f575d);
---red:light-dark(#d01c12,#ff5145);--deep:#0c0d0e;--chip:light-dark(#e9edf0,#2a3035)}
+--red:light-dark(#d01c12,#ff5145);--chip:light-dark(#e9edf0,#2a3035)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -45,7 +46,7 @@ nav .scroll a:hover{color:var(--ink);background:var(--chip)}
 .hero .lede{margin:22px 0 26px;color:var(--ink)}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
-.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 .btn:hover{transform:translateY(-1px)}
 .where{margin-top:18px;color:var(--mute);font-size:15px}
 figure{margin:0}
@@ -140,9 +141,9 @@ article{background:var(--panel);border-radius:16px;padding:clamp(20px,3vw,40px);
 .skills h4{margin:0 0 8px;font:600 15px Inter,sans-serif}
 
 /* contact */
-.contact{background:var(--red);color:#fff}
+.contact{background:var(--fill);color:#fff}
 .contact h2{color:#fff}
-.contact p{color:#fff;opacity:.92}
+.contact p{color:#fff}
 .contact .btns{margin-top:22px}
 .contact .btn{border-color:#fff;color:#fff}
 .contact .btn.solid{background:#fff;color:#a3150d;border-color:#fff}
@@ -193,7 +194,7 @@ nav b{display:none}nav .scroll{margin-left:0}
       <p class="where">Southern California · Open to software engineering, AI/ML and full-stack roles</p>
     </div>
     <figure>
-      <svg id="graph" viewBox="0 0 640 560" role="img" aria-label="Network diagram linking six projects to the tools each one uses"></svg>
+      <svg id="graph" viewBox="0 0 640 560" role="group" aria-label="Network diagram linking six projects to the tools each one uses"></svg>
       <figcaption>My projects (red) and the tools they share. Select a project to jump to it.</figcaption>
     </figure>
   </div>
@@ -202,7 +203,7 @@ nav b{display:none}nav .scroll{margin-left:0}
 <section class="band figs" aria-label="Highlights">
   <div class="wrap">
     <div><b>3.89</b><span>GPA, magna cum laude, B.S. Computer Science 2026</span></div>
-    <div><b><i>+</i>225.6%</b><span>MRR lift from my subteam's LLM reranker on shortlisted queries</span></div>
+    <div><b>87%</b><span>Test clips matched to the right verse by Quran Shazam</span></div>
     <div><b>0 <i>→</i> 50%</b><span>Adult-class recall recovered by our GNN ensemble</span></div>
     <div><b>67</b><span>Automated tests running in CI on ConnectLocal</span></div>
   </div>
@@ -232,7 +233,7 @@ nav b{display:none}nav .scroll{margin-left:0}
         <ol class="steps">
           <li><b>Shortlist</b>ComplEx embeddings rank the top 500 candidates per query (81.7% recall@500)</li>
           <li><b>Gather evidence</b>Breadth-first search finds 1–3 hop paths to each candidate, labelled P1, P2…</li>
-          <li><b>Rerank</b>Gemini reorders the 500 at temperature 0, returning schema-checked JSON</li>
+          <li><b>Rerank</b>Gemini reorders the top 50 at temperature 0, returning schema-checked JSON</li>
           <li><b>Audit</b>Every path ID the model cites is checked against the evidence it was given</li>
         </ol>
         <h4>What I did</h4>
@@ -250,12 +251,12 @@ nav b{display:none}nav .scroll{margin-left:0}
         </div>
         <p class="note">Valid citations: 97.3%, 95.1%, 92.4% and 89.8%. Prefixed IDs won because raw numbers collide across entity types and long descriptions bury the IDs the model needs to cite.</p>
         <div class="big">
-          <div><b>0.110 <i>→</i> 0.360</b>MRR on shortlisted queries, before and after reranking</div>
-          <div><b>0 <i>→</i> 0.40</b>Hits@3 on the same queries</div>
+          <div><b>0.110 <i>→</i> 0.360</b>MRR before and after reranking, on 5 hand-picked queries with the answer in the top 50 and strong path evidence</div>
+          <div><b>0 <i>→</i> 0.40</b>Hits@3 on the same 5 queries</div>
           <div><b>&gt;97%</b>of citations valid, measured by the audit, not self-reported</div>
         </div>
         <p class="note">With shuffled or no evidence, the reranker improved zero of 52 queries, so the gains come from the graph paths rather than prompt patterns.</p>
-        <div class="hard"><b>Hardest problem</b><p>The reranker can only reorder what Stage 1 hands it, and for about 58% of queries the true answer is outside the top 500. It can also do harm: when several candidates share a similar number of two-hop paths, the evidence is ambiguous, and one correct answer fell from rank 11 to 25. We reported both limits rather than only the wins. Next I would raise Stage 1 recall and make the reranker hold back on ambiguous evidence.</p></div>
+        <div class="hard"><b>Hardest problem</b><p>The reranker only sees the top 50 candidates, and for 58% of queries the true answer wasn't among them, so across our 200-query run there was no overall gain. It helps only when the answer is already close and the paths clearly favour it. It can also do harm: when several candidates share a similar number of two-hop paths, the evidence is ambiguous, and one correct answer fell from rank 11 to 25. We reported both limits rather than only the wins. Next I would raise Stage 1 recall and make the reranker hold back on ambiguous evidence.</p></div>
       </div>
     </article>
 
@@ -486,7 +487,7 @@ nav b{display:none}nav .scroll{margin-left:0}
 
 <section class="band exp" id="skills">
   <div class="wrap">
-    <div class="head"><h2>Skills</h2><p>Each one used in a project above.</p></div>
+    <div class="head"><h2>Skills</h2><p>From the projects above, coursework and work.</p></div>
     <div class="two">
       <div class="skills">
         <div><h4>Languages</h4><ul class="chips"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C#</li><li>C / C++</li><li>Java</li><li>SQL</li><li>HTML / CSS</li></ul></div>
